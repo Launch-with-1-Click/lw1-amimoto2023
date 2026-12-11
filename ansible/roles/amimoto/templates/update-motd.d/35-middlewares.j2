@@ -5,7 +5,7 @@ mod_php_ver=`rpm -q --qf '%{version}' php`
 {% else %}
 php_ver=$(php -r 'echo PHP_VERSION;' 2>/dev/null || echo 'not installed')
 {% endif %}
-mariadb_ver=$(rpm -qa 'mariadb*-server' --qf '%{version}' 2>/dev/null | head -1)
+mariadb_ver=$(rpm -qa 'mariadb*-server' --qf '%{version}\n' 2>/dev/null | head -1)
 mariadb_ver=${mariadb_ver:-not installed}
 
 cat << EOF

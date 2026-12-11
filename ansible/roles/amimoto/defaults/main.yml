@@ -48,7 +48,7 @@ amimoto_spal_repo_gpgkey: "file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023
 amimoto_spal_repo_enabled: true
 amimoto_spal_repo_gpgcheck: true
 
-amimoto_nginx_repo_enabled: true
+amimoto_nginx_repo_enabled: false
 amimoto_nginx_repo_baseurl: "https://repos.amimoto-ami.com/enterprise/7/amimoto-nginx-mainline-amzn2/x86_64/"
 
 # Nginx
