@@ -77,6 +77,7 @@ fi
   -i ${ANSIBLE_PATH}/ansible/inventory/hosts.ini \
   ${ANSIBLE_PATH}/ansible/site.yml \
   -e "amimoto_ec2_region=${REGION}" \
+  -e "amimoto_ec2_instance_id=${INSTANCEID}" \
   -e "amimoto_wordpress_servername=${INSTANCEID}" 2>&1 | tee -a /var/log/amimoto/provision.log
 EOS
 chmod +x /opt/local/provision
@@ -86,11 +87,16 @@ echo '@reboot /bin/bash /opt/local/provision > /dev/null 2>&1' | crontab
 
 
 ## provision (run Ansible for instance tuning)
+# First boot: pass the real instance ID (ec2 facts are not gathered, so it
+# otherwise falls back to "localhost") and force-apply the default site /
+# php-fpm pool so they point at this instance's document root.
 mkdir -p /var/log/amimoto
 /usr/bin/ansible-playbook \
   -i ${ANSIBLE_PATH}/ansible/inventory/hosts.ini \
   ${ANSIBLE_PATH}/ansible/site.yml \
   -e "amimoto_ec2_region=${REGION}" \
+  -e "amimoto_ec2_instance_id=${INSTANCEID}" \
+  -e "amimoto_config_force=true" \
   -e "amimoto_wordpress_servername=${SERVERNAME}" 2>&1 | tee -a /var/log/amimoto/provision.log
 
 
